@@ -393,35 +393,70 @@ function signup(){
   console.log('Signup:',email,type);
 }
 
-// Load editable site content from localStorage (saved by admin site editor)
-function initSiteFromStorage(){
+async function fetchSiteContent(){
+  try{
+    const res=await fetch('/api/site-content');
+    if(!res.ok) throw new Error('API unavailable');
+    return await res.json();
+  }catch(e){
+    return null;
+  }
+}
+
+function applySiteContent(data){
+  if(!data) return;
+  const hero=document.getElementById('hero-headline');
+  const subtitle=document.getElementById('hero-subtitle');
+  const pillsContainer=document.getElementById('hero-pills');
+  const emailInput=document.getElementById('email-input');
+  if(hero) hero.innerHTML=data.hero || hero.innerHTML;
+  if(subtitle) subtitle.textContent=data.subtitle || subtitle.textContent;
+  if(pillsContainer && Array.isArray(data.pills)){
+    pillsContainer.innerHTML='';
+    data.pills.forEach(p=>{
+      const pill=document.createElement('div');
+      pill.className='pill';
+      pill.textContent=p;
+      pillsContainer.appendChild(pill);
+    });
+  }
+  if(emailInput) emailInput.placeholder=data.emailPlaceholder || emailInput.placeholder;
+}
+
+function saveSiteContentToLocal(data){
+  try{
+    localStorage.setItem('site_hero',data.hero||'');
+    localStorage.setItem('site_subtitle',data.subtitle||'');
+    localStorage.setItem('site_pills',JSON.stringify(data.pills||[]));
+    localStorage.setItem('site_email_placeholder',data.emailPlaceholder||'');
+  }catch(e){console.warn('Local save failed',e)}
+}
+
+function loadSiteFromLocal(){
   try{
     const hero=localStorage.getItem('site_hero');
     const subtitle=localStorage.getItem('site_subtitle');
     const pills=localStorage.getItem('site_pills');
     const emailPlaceholder=localStorage.getItem('site_email_placeholder');
-    if(hero){
-      const el=document.getElementById('hero-headline');
-      if(el) el.innerHTML=hero;
+    if(hero||subtitle||pills||emailPlaceholder){
+      applySiteContent({
+        hero:hero||document.getElementById('hero-headline').innerHTML,
+        subtitle:subtitle||document.getElementById('hero-subtitle').textContent,
+        pills:pills?JSON.parse(pills):[],
+        emailPlaceholder:emailPlaceholder||document.getElementById('email-input').placeholder
+      });
     }
-    if(subtitle){
-      const el=document.getElementById('hero-subtitle');
-      if(el) el.textContent=subtitle;
-    }
-    if(pills){
-      const container=document.getElementById('hero-pills');
-      if(container){
-        container.innerHTML='';
-        JSON.parse(pills).forEach(p=>{
-          const d=document.createElement('div'); d.className='pill'; d.textContent=p; container.appendChild(d);
-        });
-      }
-    }
-    if(emailPlaceholder){
-      const inp=document.getElementById('email-input');
-      if(inp) inp.placeholder=emailPlaceholder;
-    }
-  }catch(e){console.warn('Could not load site content from storage',e)}
+  }catch(e){console.warn('Could not load local site content',e)}
+}
+
+async function initSiteFromStorage(){
+  const remote=await fetchSiteContent();
+  if(remote){
+    applySiteContent(remote);
+    saveSiteContentToLocal(remote);
+    return;
+  }
+  loadSiteFromLocal();
 }
 
 initSiteFromStorage();

@@ -279,7 +279,7 @@ textarea.fi{resize:vertical;min-height:80px}
     <!-- ── SITE EDITOR ── -->
     <div class="section" id="sec-site-editor">
       <div class="page-title">Site Editor</div>
-      <div class="page-sub">Edit homepage content (hero, subtitle, feature pills, and email placeholder). Saves to browser localStorage and updates the public `index.html` when reloaded.</div>
+      <div class="page-sub">Edit homepage content (hero, subtitle, feature pills, and email placeholder). Saves to localStorage and also posts to a local backend API when available.</div>
 
       <div class="card">
         <div class="card-title">Homepage</div>
@@ -931,24 +931,54 @@ updatePA();
 updatePN();
 
 // ── SITE EDITOR FUNCTIONS ──
-function saveSiteEditor(){
+async function saveSiteEditor(){
   const hero=document.getElementById('se_hero').value;
   const subtitle=document.getElementById('se_subtitle').value;
   const pills=document.getElementById('se_pills').value.split(',').map(s=>s.trim()).filter(Boolean);
   const emailPlaceholder=document.getElementById('se_email_placeholder').value;
+  const payload={ hero, subtitle, pills, emailPlaceholder };
+  try{
+    const res = await fetch('/api/site-content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(res.ok){
+      localStorage.setItem('site_hero',hero);
+      localStorage.setItem('site_subtitle',subtitle);
+      localStorage.setItem('site_pills',JSON.stringify(pills));
+      localStorage.setItem('site_email_placeholder',emailPlaceholder);
+      alert('Site content saved to server and local storage. Reload the public page to see changes.');
+      return;
+    }
+  }catch(e){
+    console.warn('Server save failed',e);
+  }
   try{
     localStorage.setItem('site_hero',hero);
     localStorage.setItem('site_subtitle',subtitle);
     localStorage.setItem('site_pills',JSON.stringify(pills));
     localStorage.setItem('site_email_placeholder',emailPlaceholder);
-    alert('Site content saved. Reload the public page to see changes.');
-  }catch(e){console.warn('Could not save site content',e);alert('Save failed: '+e.message)}
+    alert('Site content saved locally. Server unavailable.');
+  }catch(e){
+    console.warn('Could not save site content',e);
+    alert('Save failed: '+e.message);
+  }
 }
 
-function loadSiteEditor(){
+async function loadSiteEditor(){
   const defaultHero="The smarter way to buy and sell <em>vacant land</em> is almost here.";
   const defaultSubtitle="We're building an AI-powered marketplace that connects motivated land sellers with qualified buyers — with transparent negotiations, owner financing, and flat-fee closing. No agents. No commissions.";
   const defaultPills=['No agent commissions','$299 flat closing fee','AI buyer matching','Owner financing available','Closes in days, not months'];
+  try{
+    const res = await fetch('/api/site-content');
+    if(res.ok){
+      const json = await res.json();
+      document.getElementById('se_hero').value = json.hero || defaultHero;
+      document.getElementById('se_subtitle').value = json.subtitle || defaultSubtitle;
+      document.getElementById('se_pills').value = (Array.isArray(json.pills) && json.pills.length)? json.pills.join(', ') : defaultPills.join(', ');
+      document.getElementById('se_email_placeholder').value = json.emailPlaceholder || 'Enter your email address';
+      return;
+    }
+  }catch(e){
+    console.warn('Server load failed',e);
+  }
   try{
     document.getElementById('se_hero').value = localStorage.getItem('site_hero') || defaultHero;
     document.getElementById('se_subtitle').value = localStorage.getItem('site_subtitle') || defaultSubtitle;

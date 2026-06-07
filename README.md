@@ -15,7 +15,8 @@ python3 -m http.server 8000
 
 Notes
 - Open `admin.html` in another tab to edit and save homepage content; then reload `index.html` to see updates.
-- This is a client-side content editor using `localStorage`. For production you should implement a backend storage and authentication.
+- This version includes a local backend API and a JSON file store for homepage content.
+- Run the Node server to use the API-backed editor: `npm install && npm start`.
 
 Static deploy (Vercel)
 - Create a Git repository and push this folder to GitHub.
