@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "title": "Palmetto Flatlands",
+    "state": "FL",
+    "county": "Highlands",
+    "acres": 5,
+    "price": 18500,
+    "apn": "123-45-678",
+    "description": "Quiet 5-acre parcel near state park. Easy access, graded road.",
+    "image": "https://via.placeholder.com/800x450?text=Palmetto+Flatlands"
+  },
+  {
+    "id": "2",
+    "title": "Sonoran Scrubland",
+    "state": "AZ",
+    "county": "Pima",
+    "acres": 20,
+    "price": 22000,
+    "apn": "987-65-432",
+    "description": "20 acres of desert scrubland with long-term investment upside.",
+    "image": "https://via.placeholder.com/800x450?text=Sonoran+Scrubland"
+  }
+]

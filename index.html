@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Acrevo — AI-Powered Land Marketplace · Coming Soon</title>
+<meta name="description" content="Acrevo is an AI-powered land marketplace connecting motivated sellers with qualified buyers. No agents. No commissions. Flat-fee closing. Coming soon."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<!-- Google Analytics 4: replace G-XXXXXXX with your Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);} 
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXX');
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1929;--navy2:#112236;--navy3:#1a3352;
+  --gold:#C9963A;--gold2:#E8B458;
+  --cream:#F8F5EF;--white:#fff;--muted:#7A8A9A;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+}
+html,body{height:100%;font-family:var(--fb)}
+body{
+  background:var(--navy);
+  color:var(--white);
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Background texture */
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(201,150,58,0.07) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 20%,rgba(201,150,58,0.05) 0%,transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Gold line at top */
+.top-bar{
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  position:relative;
+  z-index:1;
+}
+
+/* Main content */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:3rem 1.5rem;
+  position:relative;
+  z-index:1;
+  text-align:center;
+}
+
+/* Logo */
+.logo{
+  font-family:var(--fd);
+  font-size:clamp(2.5rem,6vw,4rem);
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:-1px;
+  margin-bottom:.5rem;
+}
+.logo span{color:var(--gold)}
+
+.logo-tag{
+  font-size:.72rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.25);
+  margin-bottom:3rem;
+}
+
+/* Divider */
+.divider{
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 3rem;
+}
+
+/* Headline */
+h1{
+  font-family:var(--fd);
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:600;
+  color:var(--white);
+  line-height:1.2;
+  margin-bottom:1.25rem;
+  max-width:680px;
+}
+h1 em{color:var(--gold);font-style:italic}
+
+.subtitle{
+  font-size:clamp(.9rem,2vw,1.05rem);
+  color:rgba(255,255,255,0.45);
+  line-height:1.8;
+  max-width:520px;
+  margin:0 auto 3rem;
+  font-weight:300;
+}
+
+/* Feature pills */
+.pills{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:3rem;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:7px 16px;
+  border:1px solid rgba(201,150,58,0.2);
+  border-radius:2px;
+  font-size:.75rem;
+  font-weight:400;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:.3px;
+}
+.pill::before{
+  content:'';
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+}
+
+/* Email form */
+.form-wrap{
+  width:100%;
+  max-width:480px;
+  margin:0 auto 1.5rem;
+}
+.form-label{
+  font-size:.72rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:rgba(255,255,255,0.35);
+  display:block;
+  margin-bottom:.875rem;
+}
+.form-row{
+  display:flex;
+  gap:.5rem;
+}
+.form-select{
+  padding:13px 14px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:3px 0 0 3px;
+  font-family:var(--fb);
+  font-size:.8rem;
+  color:rgba(255,255,255,0.6);
+  cursor:pointer;
+  flex-shrink:0;
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:10px;
+}
+.form-select:focus{outline:none;border-color:rgba(201,150,58,0.4)}
+.form-select option{background:var(--navy2);color:var(--white)}
+.form-input{
+  flex:1;
+  padding:13px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-left:none;
+  font-family:var(--fb);
+  font-size:.88rem;
+  color:var(--white);
+  transition:border-color .2s;
+}
+.form-input::placeholder{color:rgba(255,255,255,0.25)}
+.form-input:focus{outline:none;border-color:rgba(201,150,58,0.4);background:rgba(255,255,255,0.07)}
+.form-btn{
+  padding:13px 24px;
+  background:var(--gold);
+  border:none;
+  border-radius:0 3px 3px 0;
+  font-family:var(--fb);
+  font-size:.84rem;
+  font-weight:600;
+  color:var(--navy);
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.form-btn:hover{background:var(--gold2)}
+.form-note{
+  font-size:.72rem;
+  color:rgba(255,255,255,0.2);
+  margin-top:.75rem;
+  text-align:center;
+}
+
+/* Success message */
+.success{
+  display:none;
+  background:rgba(201,150,58,0.1);
+  border:1px solid rgba(201,150,58,0.25);
+  border-radius:4px;
+  padding:1rem 1.5rem;
+  font-size:.84rem;
+  color:var(--gold);
+  margin-top:.75rem;
+  text-align:center;
+}
+
+/* Stats */
+.stats{
+  display:flex;
+  gap:3rem;
+  margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(255,255,255,0.06);
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.stat-num{
+  font-family:var(--fd);
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--white);
+}
+.stat-label{
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:rgba(255,255,255,0.25);
+  margin-top:3px;
+}
+
+/* Footer */
+footer{
+  position:relative;
+  z-index:1;
+  padding:1.5rem 2rem;
+  border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.75rem;
+}
+.footer-left{
+  font-size:.72rem;
+  color:rgba(255,255,255,0.2);
+}
+.footer-right{
+  display:flex;
+  gap:1.5rem;
+}
+.footer-right a{
+  font-size:.72rem;
+  color:rgba(255,255,255,0.2);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-right a:hover{color:var(--gold)}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.main>*{animation:fadeUp .6s ease both}
+.main>*:nth-child(1){animation-delay:.05s}
+.main>*:nth-child(2){animation-delay:.1s}
+.main>*:nth-child(3){animation-delay:.15s}
+.main>*:nth-child(4){animation-delay:.2s}
+.main>*:nth-child(5){animation-delay:.28s}
+.main>*:nth-child(6){animation-delay:.36s}
+.main>*:nth-child(7){animation-delay:.44s}
+.main>*:nth-child(8){animation-delay:.52s}
+.main>*:nth-child(9){animation-delay:.6s}
+
+@media(max-width:560px){
+  .form-row{flex-direction:column}
+  .form-select{border-radius:3px;border:1px solid rgba(255,255,255,0.1)}
+  .form-input{border-left:1px solid rgba(255,255,255,0.1);border-radius:3px}
+  .form-btn{border-radius:3px;width:100%}
+  .stats{gap:1.75rem}
+  footer{flex-direction:column;text-align:center}
+  .footer-right{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<main class="main">
+
+  <div class="logo">Acre<span>vo</span></div>
+  <div class="logo-tag">AI-Powered Land Marketplace</div>
+
+  <div class="divider"></div>
+
+  <h1 id="hero-headline">The smarter way to buy and sell <em>vacant land</em> is almost here.</h1>
+
+  <p id="hero-subtitle" class="subtitle">We're building an AI-powered marketplace that connects motivated land sellers with qualified buyers — with transparent negotiations, owner financing, and flat-fee closing. No agents. No commissions.</p>
+
+  <div class="pills" id="hero-pills">
+    <div class="pill">No agent commissions</div>
+    <div class="pill">$299 flat closing fee</div>
+    <div class="pill">AI buyer matching</div>
+    <div class="pill">Owner financing available</div>
+    <div class="pill">Closes in days, not months</div>
+  </div>
+
+  <div class="form-wrap">
+    <label class="form-label">Get early access — we'll notify you when we launch</label>
+    <div class="form-row">
+      <select class="form-select" id="user-type">
+        <option value="seller">I want to sell</option>
+        <option value="buyer">I want to buy</option>
+        <option value="investor">I'm an investor</option>
+      </select>
+      <input class="form-input" id="email-input" type="email" placeholder="Enter your email address" onkeydown="if(event.key==='Enter')signup()"/>
+      <button class="form-btn" onclick="signup()">Notify Me</button>
+    </div>
+    <p class="form-note">No spam, ever. We'll only contact you when Acrevo launches.</p>
+    <div class="success" id="success-msg">
+      ✓ You're on the list! We'll be in touch soon.
+    </div>
+  </div>
+
+  <div class="stats">
+    <div>
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Agent commission</div>
+    </div>
+    <div>
+      <div class="stat-num">$299</div>
+      <div class="stat-label">Flat closing fee</div>
+    </div>
+    <div>
+      <div class="stat-num">48 hrs</div>
+      <div class="stat-label">First offer</div>
+    </div>
+    <div>
+      <div class="stat-num">AI</div>
+      <div class="stat-label">Buyer matching</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-left">© 2026 Acrevo LLC · Phoenix, AZ · EIN 42-1939064</div>
+  <div class="footer-right">
+    <a href="mailto:hello@acrevo.ai">hello@acrevo.ai</a>
+    <a href="tel:6232105741">(623) 210-5741</a>
+    <a href="mailto:hello@acrevo.ai">Contact Us</a>
+    <a href="properties/index.html">Browse Properties</a>
+  </div>
+</footer>
+
+<script>
+function signup(){
+  const email=document.getElementById('email-input').value.trim();
+  const type=document.getElementById('user-type').value;
+  if(!email||!email.includes('@')){
+    document.getElementById('email-input').style.borderColor='rgba(176,48,32,0.6)';
+    document.getElementById('email-input').placeholder='Please enter a valid email';
+    return;
+  }
+  // In production this would POST to your backend or a service like Mailchimp/ConvertKit
+  // For now it shows the success message
+  document.getElementById('success-msg').style.display='block';
+  document.getElementById('email-input').value='';
+  document.getElementById('email-input').style.borderColor='rgba(201,150,58,0.4)';
+  console.log('Signup:',email,type);
+}
+
+// Load editable site content from localStorage (saved by admin site editor)
+function initSiteFromStorage(){
+  try{
+    const hero=localStorage.getItem('site_hero');
+    const subtitle=localStorage.getItem('site_subtitle');
+    const pills=localStorage.getItem('site_pills');
+    const emailPlaceholder=localStorage.getItem('site_email_placeholder');
+    if(hero){
+      const el=document.getElementById('hero-headline');
+      if(el) el.innerHTML=hero;
+    }
+    if(subtitle){
+      const el=document.getElementById('hero-subtitle');
+      if(el) el.textContent=subtitle;
+    }
+    if(pills){
+      const container=document.getElementById('hero-pills');
+      if(container){
+        container.innerHTML='';
+        JSON.parse(pills).forEach(p=>{
+          const d=document.createElement('div'); d.className='pill'; d.textContent=p; container.appendChild(d);
+        });
+      }
+    }
+    if(emailPlaceholder){
+      const inp=document.getElementById('email-input');
+      if(inp) inp.placeholder=emailPlaceholder;
+    }
+  }catch(e){console.warn('Could not load site content from storage',e)}
+}
+
+initSiteFromStorage();
+</script>
+
+</body>
+</html>
